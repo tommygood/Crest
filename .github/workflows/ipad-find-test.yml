@@ -55,6 +55,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            SWIFT_ACTIVE_COMPILATION_CONDITIONS='$(inherited) CREST_SIDELOAD_NO_CLOUDKIT' \
             | tee "$RUNNER_TEMP/build.log" | grep -E '(error|warning: .*WKWebView\+FindExecuting|BUILD (SUCCEEDED|FAILED)|\*\* )' || true
           grep -q 'BUILD SUCCEEDED' "$RUNNER_TEMP/build.log"
 
