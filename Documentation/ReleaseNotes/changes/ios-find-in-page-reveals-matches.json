@@ -5,6 +5,12 @@
       "category": "fixed",
       "message": "Find in Page on iPhone and iPad scrolls to each match and highlights it, instead of only saying that the page has one.",
       "platforms": ["ios"]
+    },
+    {
+      "id": "ios-find-in-page-return-steps-again",
+      "category": "fixed",
+      "message": "Pressing Return in Find in Page on iPhone and iPad keeps stepping to the next match, without tapping the find field again.",
+      "platforms": ["ios"]
     }
   ]
 }
