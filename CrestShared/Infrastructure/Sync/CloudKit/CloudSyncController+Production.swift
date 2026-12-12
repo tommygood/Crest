@@ -7,6 +7,12 @@ extension BrowserCloudSyncController {
         configuration: BrowserCloudSyncConfiguration? = .configured(),
         defaults: UserDefaults? = nil
     ) {
+        #if CREST_SIDELOAD_NO_CLOUDKIT
+            // Sideloaded test builds are signed without the iCloud entitlement,
+            // and CloudKit traps on the first container call without it.
+            self.init(core: core, configuration: nil, remoteService: nil, transportFactory: nil)
+            return
+        #endif
         if defaults == nil,
             BrowserLaunchEnvironment.current.requiresIsolation
         {
