@@ -9,7 +9,7 @@ on:
     inputs:
       runner:
         description: GitHub-hosted macOS runner label
-        default: macos-27
+        default: xcode-27
         required: true
 
 permissions:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner || 'macos-27' }}
+    runs-on: ${{ inputs.runner || 'xcode-27' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
