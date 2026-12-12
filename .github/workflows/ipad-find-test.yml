@@ -3,6 +3,8 @@ name: iPad find test build (unsigned)
 # Builds CrestMobile for devices without signing, packaged as an .ipa for
 # sideloading (SideStore/AltStore re-sign it with a personal Apple ID).
 on:
+  push:
+    branches: [ipad-find-reveal]
   workflow_dispatch:
     inputs:
       runner:
@@ -15,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
