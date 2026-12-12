@@ -99,6 +99,14 @@ struct BrowserFindBar: View {
             .frame(width: metrics.queryWidth)
             .onSubmit {
                 port.find(port.query(), .forward)
+                #if os(iOS)
+                    // UIKit ends editing on Return, so the next Return would
+                    // reach nothing. Take the field back once it has let go.
+                    Task { @MainActor in
+                        await Task.yield()
+                        focusedField = .query
+                    }
+                #endif
             }
             // `onSubmit` can't see modifiers, so Shift-Return steps back here
             // before the field submits. Caps Lock doesn't change it, and other
