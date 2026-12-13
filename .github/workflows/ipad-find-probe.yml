@@ -1,0 +1,41 @@
+name: iPad find API probe
+on:
+  push:
+    branches: [ipad-find-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        shell: bash
+        run: |
+          best="" ; bestv="0"
+          for app in /Applications/Xcode*.app; do
+            v="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null || echo 0)"
+            if [ "$(printf '%s\n%s\n' "$bestv" "$v" | sort -V | tail -1)" = "$v" ]; then best="$app"; bestv="$v"; fi
+          done
+          sudo xcode-select -s "$best/Contents/Developer"
+          xcodebuild -version
+      - name: UIKit headers
+        shell: bash
+        run: |
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          H="$SDK/System/Library/Frameworks/UIKit.framework/Headers"
+          ls "$H" | grep -i -E "search|find" || true
+          for f in UITextSearching.h UITextSearchOptions.h UIFindSession.h; do echo "===== $f"; cat "$H/$f" 2>/dev/null || echo missing; done
+      - name: Swift interface
+        shell: bash
+        run: |
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun swift-synthesize-interface -module-name UIKit -sdk "$SDK" -target arm64-apple-ios26.1 > uikit.swift 2>err.txt || cat err.txt
+          wc -l uikit.swift || true
+          awk '/protocol UITextSearching|protocol UITextSearchAggregator|class UITextSearchOptions|class UITextSearchingFindSession|enum UITextSearchFoundTextStyle|typealias UITextSearchDocumentIdentifier/{p=1} p{print} /^}/{if(p){print "-----"}; p=0}' uikit.swift | head -300
+      - name: Typecheck probe
+        shell: bash
+        run: |
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun -sdk iphoneos swiftc -typecheck -swift-version 6 -target arm64-apple-ios26.1 probe/Probe.swift 2>&1 | head -80
