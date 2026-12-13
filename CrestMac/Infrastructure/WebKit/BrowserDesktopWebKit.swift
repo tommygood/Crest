@@ -28,6 +28,12 @@ enum BrowserDesktopWebKit {
         return webView
     }
 
+    /// Finds text in `webView` with WebKit's own find, which reveals matches
+    /// on the Mac.
+    static func makeFindExecutor(for webView: WKWebView) -> any BrowserFindExecuting {
+        webView
+    }
+
     // MARK: - Actions - Snapshots
 
     /// The pixels of `image`, a snapshot WebKit took of a page, and how many

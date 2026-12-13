@@ -61,6 +61,12 @@ enum MobileWebKit {
         return webView
     }
 
+    /// Finds text in `webView` with the search WebKit's find navigator uses,
+    /// which marks and reveals matches where `WKWebView.find` doesn't.
+    static func makeFindExecutor(for webView: WKWebView) -> any BrowserFindExecuting {
+        MobileTextSearchFind(webView: webView)
+    }
+
     // MARK: - Actions - Snapshots
 
     /// The pixels of `image`, a snapshot WebKit took of a page, and how many

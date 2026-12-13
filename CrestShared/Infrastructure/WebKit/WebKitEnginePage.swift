@@ -38,6 +38,8 @@ final class WebKitEnginePage: EngineHostedPage {
     /// What an earlier page of the page's tab kept, which the core handed the
     /// binding to bring back once the page's host attaches.
     private var restoring: PageRestoreState?
+    /// How the page finds text, which the platform chooses.
+    private lazy var findExecutor: any BrowserFindExecuting = BrowserPlatformWebKit.makeFindExecutor(for: webView)
 
     /// The platform's direct path to the page: going back, reloading, zooming,
     /// finding text and keeping its history.
@@ -47,7 +49,7 @@ final class WebKitEnginePage: EngineHostedPage {
         }
         return EnginePage(
             id: id, pages: pages, historyFamily: .webKit, historyVersion: { BrowserTabStateEnvelope.currentOSBuild },
-            inspectorPanels: Set(InspectorPanel.allCases), findExecutor: webView)
+            inspectorPanels: Set(InspectorPanel.allCases), findExecutor: findExecutor)
     }
 
     // MARK: - Initializers

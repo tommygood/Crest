@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "ios-find-in-page-reveals-matches",
+      "category": "fixed",
+      "message": "Find in Page on iPhone and iPad marks every match and scrolls to the current one, instead of only saying that the page has one.",
+      "platforms": ["ios"]
+    }
+  ]
+}
