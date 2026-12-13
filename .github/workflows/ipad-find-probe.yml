@@ -26,5 +26,5 @@ jobs:
           xcrun -sdk iphoneos swiftc -typecheck -swift-version 6 -default-isolation MainActor -target arm64-apple-ios26.1 \
             CrestShared/Infrastructure/PageActions/Find/FindExecuting.swift \
             CrestShared/Infrastructure/WebKit/Find/WKWebView+FindExecuting.swift \
-            CrestShared/Infrastructure/WebKit/Find/WebKitTextSearchFind.swift 2>&1 | grep -v "^ *|" | head -60
-          echo "exit=${PIPESTATUS[0]}"
+            CrestShared/Infrastructure/WebKit/Find/WebKitTextSearchFind.swift > tc.txt 2>&1 && echo TYPECHECK_OK || echo TYPECHECK_FAILED
+          head -80 tc.txt
