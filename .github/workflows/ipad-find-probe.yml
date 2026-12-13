@@ -33,7 +33,11 @@ jobs:
           SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
           xcrun swift-synthesize-interface -module-name UIKit -sdk "$SDK" -target arm64-apple-ios26.1 > uikit.swift 2>err.txt || cat err.txt
           wc -l uikit.swift || true
-          awk '/protocol UITextSearching|protocol UITextSearchAggregator|class UITextSearchOptions|class UITextSearchingFindSession|enum UITextSearchFoundTextStyle|typealias UITextSearchDocumentIdentifier/{p=1} p{print} /^}/{if(p){print "-----"}; p=0}' uikit.swift | head -300
+          grep -n -E "UITextSearchAggregator|UITextSearchOptions|UITextSearchingFindSession|__UITextSearch|UIFindSession" uikit.swift | head -60
+          for n in "UITextSearchAggregator" "class UITextSearchOptions" "class UITextSearchingFindSession" "class UIFindSession"; do
+            l=$(grep -n -E "(class|protocol|struct) ${n#class }\b" uikit.swift | head -1 | cut -d: -f1)
+            [ -n "$l" ] && { echo "===== $n @ $l"; sed -n "$((l-3)),$((l+60))p" uikit.swift; }
+          done
       - name: Typecheck probe
         shell: bash
         run: |
